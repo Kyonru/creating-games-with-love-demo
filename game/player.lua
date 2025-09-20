@@ -13,6 +13,26 @@ function player.load()
 end
 
 function player.update(dt)
+  local left = love.keyboard.isDown("left")
+  local right = love.keyboard.isDown("right")
+  local up = love.keyboard.isDown("up")
+  local down = love.keyboard.isDown("down")
+
+  if left then
+    player.x = player.x - 100 * dt
+  end
+
+  if right then
+    player.x = player.x + 100 * dt
+  end
+
+  if up then
+    player.y = player.y - 100 * dt
+  end
+
+  if down then
+    player.y = player.y + 100 * dt
+  end
 end
 
 function player.draw()
