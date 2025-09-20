@@ -5,7 +5,8 @@ _WIDTH = love.graphics.getWidth()
 
 local background = love.graphics.newImage('assets/background.png')
 
-local parallax
+local parallax_a
+local parallax_b
 
 local function draw_background(parallax)
   if (parallax.x < -_WIDTH) then
@@ -15,21 +16,29 @@ local function draw_background(parallax)
 end
 
 function love.load()
-  parallax = {
+  parallax_a = {
     sprite = background,
     width = background:getWidth(),
     height = background:getHeight(),
     x = 0,
   }
+  parallax_b = {
+    sprite = background,
+    width = background:getWidth(),
+    height = background:getHeight(),
+    x = _WIDTH,
+  }
   player.load()
 end
 
 function love.update(dt)
-  parallax.x = parallax.x-1
+  parallax_a.x = parallax_a.x-1
+  parallax_b.x = parallax_b.x-1
   player.update(dt)
 end
 
 function love.draw()
-  draw_background(parallax)
+  draw_background(parallax_a)
+  draw_background(parallax_b)
   player.draw()
 end
