@@ -38,6 +38,22 @@ function player.update(dt)
 
   player.x = player.x + player.velocity.x
   player.y = player.y + player.velocity.y
+
+  if player.x < 0 then
+    player.velocity.x = 0
+    player.x = 0
+  elseif player.x > _WIDTH - player.width then
+    player.velocity.x = 0
+    player.x = _WIDTH- player.width
+  end
+
+  if player.y < 0 then
+    player.velocity.y = 0
+    player.y = 0
+  elseif player.y > _HEIGHT - player.height then
+    player.velocity.y = 0
+    player.y = _HEIGHT- player.height
+  end
 end
 
 function player.draw()
