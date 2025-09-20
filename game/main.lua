@@ -8,6 +8,9 @@ local background = love.graphics.newImage('assets/background.png')
 local parallax
 
 local function draw_background(parallax)
+  if (parallax.x < -_WIDTH) then
+    parallax.x = _WIDTH-1
+  end
   love.graphics.draw(parallax.sprite, parallax.x, 0, 0, _WIDTH/parallax.width, _HEIGHT/parallax.height)
 end
 
@@ -22,6 +25,7 @@ function love.load()
 end
 
 function love.update(dt)
+  parallax.x = parallax.x-1
   player.update(dt)
 end
 
