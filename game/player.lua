@@ -10,6 +10,8 @@ function player.load()
   player.y = 100
   player.width = 64
   player.height = 64
+  player.speed = 3
+  player.velocity = { x = 0, y = 0 }
 end
 
 function player.update(dt)
@@ -19,20 +21,23 @@ function player.update(dt)
   local down = love.keyboard.isDown("down")
 
   if left then
-    player.x = player.x - 100 * dt
+    player.velocity.x = player.velocity.x - player.speed * dt
   end
 
   if right then
-    player.x = player.x + 100 * dt
+    player.velocity.x =  player.velocity.x + player.speed * dt
   end
 
   if up then
-    player.y = player.y - 100 * dt
+    player.velocity.y =  player.velocity.y -  2*player.speed * dt
   end
 
   if down then
-    player.y = player.y + 100 * dt
+    player.velocity.y =  player.velocity.y +  2*player.speed * dt
   end
+
+  player.x = player.x + player.velocity.x
+  player.y = player.y + player.velocity.y
 end
 
 function player.draw()
