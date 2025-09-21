@@ -36,6 +36,7 @@ function player.load()
   player.drag_start_at = 0.2
   player.last_input = 0
   player.wind_force = 0.5
+  player.bounce_force = 0.25
 end
 
 function player.update(dt)
@@ -74,18 +75,18 @@ function player.update(dt)
   player.y = player.y + player.velocity.y
 
   if player.x < 0 then
-    player.velocity.x = 0
+    player.velocity.x = -player.velocity.x * player.bounce_force
     player.x = 0
   elseif player.x > _WIDTH - player.width then
-    player.velocity.x = 0
+    player.velocity.x = -player.velocity.x * player.bounce_force
     player.x = _WIDTH - player.width
   end
 
   if player.y < 0 then
-    player.velocity.y = 0
+    player.velocity.y = -player.velocity.y * player.bounce_force
     player.y = 0
   elseif player.y > _HEIGHT - player.height then
-    player.velocity.y = 0
+    player.velocity.y = -player.velocity.y * player.bounce_force
     player.y = _HEIGHT - player.height
   end
 
