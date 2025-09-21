@@ -1,5 +1,6 @@
 local inspect = require("inspect")
 local player = require("player")
+local obstacles = require("obstacles")
 
 _HEIGHT = love.graphics.getHeight()
 _WIDTH = love.graphics.getWidth()
@@ -39,6 +40,7 @@ function love.load()
     inspectingColor = {0, 1, 0, 0.5},
   }
   player.load()
+  obstacles.load()
   inspect.load()
 end
 
@@ -46,6 +48,7 @@ function love.update(dt)
   parallax_a.x = parallax_a.x-1
   parallax_b.x = parallax_b.x-1
   player.update(dt)
+  obstacles.update(dt)
   inspect.update(dt)
 end
 
@@ -55,6 +58,7 @@ function love.draw()
       draw_background(parallax_a)
       draw_background(parallax_b)
       player.draw()
+      obstacles.draw()
     end
   )
 end
