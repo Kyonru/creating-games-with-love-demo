@@ -34,7 +34,6 @@ end
 function obstacles.draw()
   for i = 1, #obstacles.list do
     local obstacle = obstacles.list[i]
-    love.graphics.rectangle("line", obstacle.x, obstacle.y, obstacle.width, obstacle.height)
     love.graphics.draw(
       block,
       obstacle.x, obstacle.y,

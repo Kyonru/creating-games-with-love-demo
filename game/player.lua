@@ -2,7 +2,18 @@ local player = {}
 
 local PLAYER_SPRITES = {
   IDLE = love.graphics.newImage('assets/player/idle.png'),
+  LIVE = love.graphics.newImage('assets/player/live.png'),
 }
+
+function player.damage(amount, callback)
+  player.lives = player.lives - amount
+  if player.lives < 0 then
+    player.lives = 0
+    if callback then
+      callback()
+    end
+  end
+end
 
 function player.load()
   player.sprite = PLAYER_SPRITES.IDLE
@@ -12,6 +23,8 @@ function player.load()
   player.height = 64
   player.speed = 3
   player.velocity = { x = 0, y = 0 }
+  player.max_lives = 3
+  player.lives = player.max_lives
 end
 
 function player.update(dt)
@@ -68,6 +81,17 @@ function player.draw()
     0, -- offset x
     32 -- offset y (to center this specific sprite)
   )
+
+  for i =1, player.lives do
+    love.graphics.draw(
+      PLAYER_SPRITES.LIVE,
+      8 + (i-1) * 40, -- 8 px padding + 40px per heart
+      16, -- 16 px from top
+      0,
+      40/PLAYER_SPRITES.LIVE:getWidth(),
+      40/PLAYER_SPRITES.LIVE:getHeight()
+    )
+  end
 end
 
 return player
