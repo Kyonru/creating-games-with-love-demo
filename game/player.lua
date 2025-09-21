@@ -5,6 +5,11 @@ local player = {}
 local PLAYER_SPRITES = {
   IDLE = love.graphics.newImage("assets/player/idle.png"),
   LIVE = love.graphics.newImage("assets/player/live.png"),
+  DOWN = love.graphics.newImage("assets/player/down.png"),
+  UP = love.graphics.newImage("assets/player/up.png"),
+  HIT = love.graphics.newImage("assets/player/hit.png"),
+  MOVE = love.graphics.newImage("assets/player/move.png"),
+  BACK = love.graphics.newImage("assets/player/hit.png"),
 }
 
 function player.damage(amount, callback)
@@ -43,18 +48,22 @@ function player.update(dt)
 
   if left then
     player.velocity.x = player.velocity.x - player.speed * dt
+    player.sprite = PLAYER_SPRITES.BACK
   end
 
   if right then
     player.velocity.x = player.velocity.x + player.speed * dt
+    player.sprite = PLAYER_SPRITES.MOVE
   end
 
   if up then
     player.velocity.y = player.velocity.y - player.speed * dt
+    player.sprite = PLAYER_SPRITES.UP
   end
 
   if down then
     player.velocity.y = player.velocity.y + player.speed * dt
+    player.sprite = PLAYER_SPRITES.DOWN
   end
 
   if up or down or left or right then
