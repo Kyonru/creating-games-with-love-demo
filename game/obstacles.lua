@@ -1,5 +1,8 @@
+local player = require("player")
+local utils = require("utils")
+
 local obstacles = {}
-local block = love.graphics.newImage('assets/block.png')
+local block = love.graphics.newImage("assets/block.png")
 
 function obstacles.load()
   obstacles.list = {}
@@ -11,7 +14,7 @@ function obstacles.update(dt)
   obstacles.spawn_timer = obstacles.spawn_timer + dt
   if obstacles.spawn_timer > obstacles.spawn_interval then
     obstacles.spawn_timer = 0
-    local obstacle_height = math.random(32, _HEIGHT/4)
+    local obstacle_height = math.random(32, _HEIGHT / 4)
     local obstacle_y = math.random(0, _HEIGHT - obstacle_height)
 
     local obstacle_width = math.random(32, 128)
@@ -19,13 +22,23 @@ function obstacles.update(dt)
       x = _WIDTH,
       y = obstacle_y,
       width = obstacle_height,
-      height = obstacle_height
+      height = obstacle_height,
     })
   end
 
   for i, wall in ipairs(obstacles.list) do
     wall.x = wall.x - 1.5 * dt * 60
     if wall.x + wall.width < 0 then
+      table.remove(obstacles.list, i)
+    end
+
+    local is_colliding_player =
+      utils.AABB_collision(player.x, player.y, player.width, player.height, wall.x, wall.y, wall.width, wall.height)
+
+    if is_colliding_player then
+      player.damage(1, function()
+        print("Game Over!")
+      end)
       table.remove(obstacles.list, i)
     end
   end
