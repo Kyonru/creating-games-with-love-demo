@@ -23,13 +23,14 @@ function player.load()
   player.y = 100
   player.width = 64
   player.height = 64
-  player.speed = 3
+  player.speed = 6
   player.velocity = { x = 0, y = 0 }
   player.max_lives = 3
   player.lives = player.max_lives
   player.drag = 0.8
   player.drag_start_at = 0.2
   player.last_input = 0
+  player.wind_force = 0.5
 end
 
 function player.update(dt)
@@ -49,11 +50,11 @@ function player.update(dt)
   end
 
   if up then
-    player.velocity.y = player.velocity.y - 2 * player.speed * dt
+    player.velocity.y = player.velocity.y - player.speed * dt
   end
 
   if down then
-    player.velocity.y = player.velocity.y + 2 * player.speed * dt
+    player.velocity.y = player.velocity.y + player.speed * dt
   end
 
   if up or down or left or right then
@@ -81,6 +82,7 @@ function player.update(dt)
 
   if no_input then
     player.last_input = player.last_input + dt
+    player.velocity.x = player.velocity.x - player.wind_force * dt
   else
     player.last_input = 0
   end
@@ -98,20 +100,20 @@ function player.draw()
     player.x,
     player.y,
     0, -- rotation angle,  from 0 to tau
-    player.width/player.sprite:getWidth(), -- scale x
-    player.height/player.sprite:getHeight(), -- scale y
+    player.width / player.sprite:getWidth(), -- scale x
+    player.height / player.sprite:getHeight(), -- scale y
     0, -- offset x
     32 -- offset y (to center this specific sprite)
   )
 
-  for i =1, player.lives do
+  for i = 1, player.lives do
     love.graphics.draw(
       PLAYER_SPRITES.LIVE,
-      8 + (i-1) * 40, -- 8 px padding + 40px per heart
+      8 + (i - 1) * 40, -- 8 px padding + 40px per heart
       16, -- 16 px from top
       0,
-      40/PLAYER_SPRITES.LIVE:getWidth(),
-      40/PLAYER_SPRITES.LIVE:getHeight()
+      40 / PLAYER_SPRITES.LIVE:getWidth(),
+      40 / PLAYER_SPRITES.LIVE:getHeight()
     )
   end
 end
