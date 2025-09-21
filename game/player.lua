@@ -1,8 +1,10 @@
+local utils = require("utils")
+
 local player = {}
 
 local PLAYER_SPRITES = {
-  IDLE = love.graphics.newImage('assets/player/idle.png'),
-  LIVE = love.graphics.newImage('assets/player/live.png'),
+  IDLE = love.graphics.newImage("assets/player/idle.png"),
+  LIVE = love.graphics.newImage("assets/player/live.png"),
 }
 
 function player.damage(amount, callback)
@@ -25,6 +27,9 @@ function player.load()
   player.velocity = { x = 0, y = 0 }
   player.max_lives = 3
   player.lives = player.max_lives
+  player.drag = 0.8
+  player.drag_start_at = 0.2
+  player.last_input = 0
 end
 
 function player.update(dt)
@@ -33,20 +38,26 @@ function player.update(dt)
   local up = love.keyboard.isDown("up")
   local down = love.keyboard.isDown("down")
 
+  local no_input = true
+
   if left then
     player.velocity.x = player.velocity.x - player.speed * dt
   end
 
   if right then
-    player.velocity.x =  player.velocity.x + player.speed * dt
+    player.velocity.x = player.velocity.x + player.speed * dt
   end
 
   if up then
-    player.velocity.y =  player.velocity.y -  2*player.speed * dt
+    player.velocity.y = player.velocity.y - 2 * player.speed * dt
   end
 
   if down then
-    player.velocity.y =  player.velocity.y +  2*player.speed * dt
+    player.velocity.y = player.velocity.y + 2 * player.speed * dt
+  end
+
+  if up or down or left or right then
+    no_input = false
   end
 
   player.x = player.x + player.velocity.x
@@ -57,7 +68,7 @@ function player.update(dt)
     player.x = 0
   elseif player.x > _WIDTH - player.width then
     player.velocity.x = 0
-    player.x = _WIDTH- player.width
+    player.x = _WIDTH - player.width
   end
 
   if player.y < 0 then
@@ -65,7 +76,18 @@ function player.update(dt)
     player.y = 0
   elseif player.y > _HEIGHT - player.height then
     player.velocity.y = 0
-    player.y = _HEIGHT- player.height
+    player.y = _HEIGHT - player.height
+  end
+
+  if no_input then
+    player.last_input = player.last_input + dt
+  else
+    player.last_input = 0
+  end
+
+  if player.last_input > player.drag_start_at then
+    player.velocity.y = utils.easeOutCirc(player.velocity.y, player.drag)
+    player.velocity.x = utils.easeOutCirc(player.velocity.x, player.drag)
   end
 end
 
