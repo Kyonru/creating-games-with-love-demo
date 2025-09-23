@@ -1,4 +1,5 @@
 local utils = require("utils")
+local inspect = require("inspect")
 
 local player = {}
 
@@ -11,6 +12,8 @@ local PLAYER_SPRITES = {
   MOVE = love.graphics.newImage("assets/player/move.png"),
   BACK = love.graphics.newImage("assets/player/hit.png"),
 }
+
+local font = love.graphics.newFont("assets/sniglet.otf", 32)
 
 function player.damage(amount, callback)
   player.lives = player.lives - amount
@@ -37,6 +40,8 @@ function player.load()
   player.last_input = 0
   player.wind_force = 0.5
   player.bounce_force = 0.25
+  player.stop_timer = 0
+  player.time = 0
 end
 
 function player.update(dt)
@@ -44,8 +49,22 @@ function player.update(dt)
   local right = love.keyboard.isDown("right")
   local up = love.keyboard.isDown("up")
   local down = love.keyboard.isDown("down")
+  local stop = love.keyboard.isDown("space")
 
   local no_input = true
+
+  player.stop_timer = player.stop_timer - dt
+  player.time = player.time + dt
+
+  if player.stop_timer < 0 then
+    player.stop_timer = 0
+  end
+
+  if stop and player.stop_timer <= 0 then
+    player.velocity.x = -player.velocity.x * 0.2
+    player.velocity.y = -player.velocity.y * 0.2
+    player.stop_timer = 0.5
+  end
 
   if left then
     player.velocity.x = player.velocity.x - player.speed * dt
@@ -67,7 +86,7 @@ function player.update(dt)
     player.sprite = PLAYER_SPRITES.DOWN
   end
 
-  if up or down or left or right then
+  if up or down or left or right or stop then
     no_input = false
   end
 
@@ -104,7 +123,10 @@ function player.update(dt)
 end
 
 function player.draw()
-  love.graphics.rectangle("line", player.x, player.y, player.width, player.height)
+  if inspect.inspecting then
+    love.graphics.rectangle("line", player.x, player.y, player.width, player.height)
+  end
+
   love.graphics.draw(
     player.sprite,
     player.x,
@@ -125,6 +147,18 @@ function player.draw()
       40 / PLAYER_SPRITES.LIVE:getWidth(),
       40 / PLAYER_SPRITES.LIVE:getHeight()
     )
+  end
+
+  local left_x = 40 * player.max_lives + 24
+
+  love.graphics.setFont(font)
+  if player.stop_timer > 0 then
+    love.graphics.print(math.floor((1 - player.stop_timer) * 100) .. "%", left_x, 20)
+  else
+    local blink = math.abs(math.sin(player.time * 2))
+    love.graphics.setColor(1, 1, 1, blink)
+    love.graphics.print("SPACE", left_x, 20)
+    love.graphics.setColor(1, 1, 1, 1)
   end
 end
 
