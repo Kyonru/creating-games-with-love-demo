@@ -1,6 +1,7 @@
 local player = require("player")
 local utils = require("utils")
 local score = require("score")
+local sound = require("sound")
 
 local obstacles = {}
 local block = love.graphics.newImage("assets/block.png")
@@ -38,8 +39,10 @@ function obstacles.update(dt)
 
     if is_colliding_player then
       player.damage(1, function()
+        sound.play_disappear()
         print("Game Over!")
       end)
+      sound.play_hurt()
       table.remove(obstacles.list, i)
     end
   end

@@ -1,5 +1,6 @@
 local utils = require("utils")
 local inspect = require("inspect")
+local sound = require("sound")
 
 local player = {}
 
@@ -17,7 +18,7 @@ local font = love.graphics.newFont("assets/sniglet.otf", 32)
 
 function player.damage(amount, callback)
   player.lives = player.lives - amount
-  if player.lives < 0 then
+  if player.lives <= 0 then
     player.lives = 0
     if callback then
       callback()
@@ -64,26 +65,31 @@ function player.update(dt)
     player.velocity.x = -player.velocity.x * 0.2
     player.velocity.y = -player.velocity.y * 0.2
     player.stop_timer = 0.5
+    sound.play_stop()
   end
 
   if left then
     player.velocity.x = player.velocity.x - player.speed * dt
     player.sprite = PLAYER_SPRITES.BACK
+    sound.play_move()
   end
 
   if right then
     player.velocity.x = player.velocity.x + player.speed * dt
     player.sprite = PLAYER_SPRITES.MOVE
+    sound.play_move()
   end
 
   if up then
     player.velocity.y = player.velocity.y - player.speed * dt
     player.sprite = PLAYER_SPRITES.UP
+    sound.play_move()
   end
 
   if down then
     player.velocity.y = player.velocity.y + player.speed * dt
     player.sprite = PLAYER_SPRITES.DOWN
+    sound.play_move()
   end
 
   if up or down or left or right or stop then
@@ -95,18 +101,37 @@ function player.update(dt)
 
   if player.x < 0 then
     player.velocity.x = -player.velocity.x * player.bounce_force
+    local past_hit = player.x
     player.x = 0
+
+    if player.x ~= math.ceil(past_hit) then
+      sound.play_bump()
+    end
   elseif player.x > _WIDTH - player.width then
     player.velocity.x = -player.velocity.x * player.bounce_force
+    local past_hit = player.x
+
     player.x = _WIDTH - player.width
+
+    if player.x ~= math.floor(past_hit) then
+      sound.play_bump()
+    end
   end
 
   if player.y < 0 then
     player.velocity.y = -player.velocity.y * player.bounce_force
+    local past_hit = player.y
     player.y = 0
+    if player.y ~= math.ceil(past_hit) then
+      sound.play_bump()
+    end
   elseif player.y > _HEIGHT - player.height then
     player.velocity.y = -player.velocity.y * player.bounce_force
+    local past_hit = player.y
     player.y = _HEIGHT - player.height
+    if player.y ~= math.floor(past_hit) then
+      sound.play_bump()
+    end
   end
 
   if no_input then
