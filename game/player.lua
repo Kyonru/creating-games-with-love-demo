@@ -1,6 +1,7 @@
 local utils = require("utils")
 local inspect = require("inspect")
 local sound = require("sound")
+local particles = require("particles")
 
 local player = {}
 
@@ -43,6 +44,7 @@ function player.load()
   player.bounce_force = 0.25
   player.stop_timer = 0
   player.time = 0
+  player.jetpack = particles.create_trail()
 end
 
 function player.update(dt)
@@ -145,9 +147,14 @@ function player.update(dt)
     player.velocity.y = utils.easeOutCirc(player.velocity.y, player.drag)
     player.velocity.x = utils.easeOutCirc(player.velocity.x, player.drag)
   end
+
+  player.jetpack:update(dt)
+  player.jetpack:setPosition(player.x + 16, player.y + 32)
 end
 
 function player.draw()
+  love.graphics.draw(player.jetpack, 0, 0)
+
   if inspect.inspecting then
     love.graphics.rectangle("line", player.x, player.y, player.width, player.height)
   end

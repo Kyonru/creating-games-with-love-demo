@@ -2,6 +2,7 @@ local player = require("player")
 local utils = require("utils")
 local score = require("score")
 local sound = require("sound")
+local particles = require("particles")
 
 local obstacles = {}
 local block = love.graphics.newImage("assets/block.png")
@@ -42,6 +43,7 @@ function obstacles.update(dt)
         sound.play_disappear()
         print("Game Over!")
       end)
+      particles.create_block_explosion(wall.x + wall.width / 2, wall.y + wall.height / 2, wall.width / _HEIGHT)
       sound.play_hurt()
       table.remove(obstacles.list, i)
     end
@@ -49,6 +51,8 @@ function obstacles.update(dt)
 end
 
 function obstacles.draw()
+  particles.draw_block_explosion()
+
   for i = 1, #obstacles.list do
     local obstacle = obstacles.list[i]
     love.graphics.draw(
