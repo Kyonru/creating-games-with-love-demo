@@ -11,6 +11,7 @@ function sound.load()
     disappear = love.audio.newSource("assets/sounds/sfx_disappear.ogg", "static"),
     move = love.audio.newSource("assets/sounds/sfx_move.wav", "stream"),
     stop = love.audio.newSource("assets/sounds/sfx_stop.ogg", "static"),
+    catch = love.audio.newSource("assets/sounds/sfx_catch.ogg", "static"),
   }
 end
 
@@ -37,6 +38,10 @@ end
 
 function sound.play_stop()
   sound.sfx.stop:play()
+end
+
+function sound.play_catch()
+  sound.sfx.catch:play()
 end
 
 return sound

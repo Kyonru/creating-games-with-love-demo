@@ -10,6 +10,9 @@ block:setFilter("linear", "nearest")
 local circle = love.graphics.newImage("assets/circle.png")
 circle:setFilter("linear", "nearest")
 
+local heart = love.graphics.newImage("assets/heart.png")
+heart:setFilter("linear", "nearest")
+
 local particles = {}
 
 function particles.create_stars()
@@ -75,7 +78,7 @@ function particles.init_block_explosion()
   block_particle:setSpinVariation(0.5)
   block_particle:setSpread(6.5)
 
-  local wave = love.graphics.newParticleSystem(circle, 1)
+  local wave = love.graphics.newParticleSystem(circle, 5)
   wave:setColors(1, 1, 1, 0.6, 1, 1, 1, 0.1, 1, 1, 1, 0)
   wave:setEmitterLifetime(-1)
   wave:setOffset(50, 50)
@@ -85,6 +88,36 @@ function particles.init_block_explosion()
   particles.block_explosion = {
     wave,
     block_particle,
+  }
+end
+
+function particles.init_heart_explosion()
+  local wave = love.graphics.newParticleSystem(heart, 10)
+  wave:setColors(
+    217 / 255,
+    95 / 255,
+    89 / 255,
+    0.1,
+    198 / 255,
+    60 / 255,
+    81 / 255,
+    0.4,
+    140 / 255,
+    48 / 255,
+    97 / 255,
+    0.1,
+    82 / 255,
+    34 / 255,
+    88 / 255,
+    0
+  )
+  wave:setEmitterLifetime(-1)
+  wave:setOffset(64 / 2, 64 / 2)
+  wave:setParticleLifetime(0.25)
+  wave:setSizes(0, 2)
+
+  particles.heart_explosion = {
+    wave,
   }
 end
 
@@ -101,10 +134,17 @@ function particles.create_block_explosion(x, y, size)
   block_particle:emit(40)
 end
 
+function particles.create_heart_explosion(x, y)
+  local wave = particles.heart_explosion[1]
+  wave:setPosition(x, y)
+  wave:emit(1)
+end
+
 function particles.load()
   particles.list = {}
   particles.create_stars()
   particles.init_block_explosion()
+  particles.init_heart_explosion()
 end
 
 function particles.update(dt)
@@ -115,6 +155,11 @@ function particles.update(dt)
 
   for i = 1, #particles.block_explosion do
     local ps = particles.block_explosion[i]
+    ps:update(dt)
+  end
+
+  for i = 1, #particles.heart_explosion do
+    local ps = particles.heart_explosion[i]
     ps:update(dt)
   end
 end
@@ -129,6 +174,13 @@ end
 function particles.draw_block_explosion()
   for i = 1, #particles.block_explosion do
     local ps = particles.block_explosion[i]
+    love.graphics.draw(ps, 0, 0)
+  end
+end
+
+function particles.draw_heart_explosion()
+  for i = 1, #particles.heart_explosion do
+    local ps = particles.heart_explosion[i]
     love.graphics.draw(ps, 0, 0)
   end
 end

@@ -15,7 +15,7 @@ function obstacles.load()
 end
 
 function obstacles.update(dt)
-  obstacles.speed = math.max(1.5, score.get() / 10)
+  obstacles.speed = math.max(1.5, score.get_time() / 10)
   obstacles.spawn_timer = obstacles.spawn_timer + dt
   if obstacles.spawn_timer > obstacles.spawn_interval then
     obstacles.spawn_timer = 0
