@@ -31,8 +31,8 @@ function player.load()
   player.sprite = PLAYER_SPRITES.IDLE
   player.x = 100
   player.y = 100
-  player.width = 64
-  player.height = 64
+  player.width = 52
+  player.height = 52
   player.speed = 6
   player.velocity = { x = 0, y = 0 }
   player.max_lives = 3
@@ -64,8 +64,8 @@ function player.update(dt)
   end
 
   if stop and player.stop_timer <= 0 then
-    player.velocity.x = -player.velocity.x * 0.2
-    player.velocity.y = -player.velocity.y * 0.2
+    player.velocity.x = -player.velocity.x * 0.1
+    player.velocity.y = -player.velocity.y * 0.1
     player.stop_timer = 0.5
     sound.play_stop()
   end
@@ -167,7 +167,7 @@ function player.draw()
     player.width / player.sprite:getWidth(), -- scale x
     player.height / player.sprite:getHeight(), -- scale y
     0, -- offset x
-    32 -- offset y (to center this specific sprite)
+    0 -- offset y (to center this specific sprite)
   )
 
   for i = 1, player.lives do
